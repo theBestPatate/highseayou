@@ -1,0 +1,59 @@
+[project]
+name = "highseayou"
+version = "0.1.0"
+description = "CDP-native browser automation for agentic scraping. Typed, composable, zero-JS."
+readme = "README.md"
+authors = [
+    { name = "theBestPatate", email = "jean-pierre.gninahophin@etu.univ-amu.fr" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "zendriver>=0.15.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.8.15,<0.9.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["highseayou"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unreachable = true
+warn_unused_ignores = true
+exclude = ["\\.venv/"]
+files = ["src/highseayou"]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18",
+    "pytest>=9.0.3",
+    "pytest-asyncio>=1.4.0",
+    "pytest-xdist>=3.8.0",
+    "ruff>=0.14",
+    "ty>=0.0.51",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+tag_format = "v$version"
+version_scheme = "pep440"
+version_provider = "pep621"
+update_changelog_on_bump = true
+major_version_zero = true
